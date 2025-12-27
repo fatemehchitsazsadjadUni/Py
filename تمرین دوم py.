@@ -1,0 +1,33 @@
+# تعریف تابعی برای محاسبه میانگین و تعیین وضعیت دانشجو
+def check_status(nomre_list):
+    majmoo = sum(nomre_list)
+    tedad = len(nomre_list)
+    miangin = majmoo / tedad
+    
+    # تعیین پیام مناسب بر اساس میانگین
+    if miangin >= 17:
+        vaziyat = "عالی"
+    elif miangin >= 12:
+        vaziyat = "قبول"
+    else:
+        vaziyat = "مشروط"
+        
+    return miangin, vaziyat
+
+# ۱. ابتدا تعداد درس‌ها را از کاربر می‌پرسد
+tedad_dars = int(input("تعداد درس‌ها را وارد کنید: "))
+
+# ۲. سپس در یک حلقه، نمره هر درس را دریافت و در یک لیست ذخیره می‌کند
+list_nomrehat = []
+for i in range(tedad_dars):
+    n = float(input(f"نمره درس {i+1} را وارد کنید: "))
+    list_nomrehat.append(n)
+
+# ۳. استفاده از تابع برای محاسبه و نمایش خروجی
+madel, natije = check_status(list_nomrehat)
+
+print("-" * 20)
+print(f"میانگین نمرات شما: {madel:.2f}")
+print(f"وضعیت تحصیلی: {natije}")
+
+

@@ -1,0 +1,13 @@
+
+
+user_name = input("نام خود را وارد کنید: ")
+dob_input = input("سال تولد خود را وارد کنید (مثال: ۱۳۸۲): ")
+
+# تبدیل متن ورودی به عدد صحیح
+birth_date = int(dob_input)
+
+# محاسبه سن بر اساس سال جاری
+this_year = 1404
+user_age = this_year - birth_date
+
+print(f"سلام {user_name}! شما تقریباً {user_age} ساله هستید.")
